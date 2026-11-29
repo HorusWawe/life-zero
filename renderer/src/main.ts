@@ -99,8 +99,22 @@ function renderHud() {
   cleanupMarkers.forEach((marker, index) => { marker.visible = state.activeJob && index >= state.jobProgress; });
 }
 function interact() {
-  if (player.position.distanceTo(new THREE.Vector3(3.2, 0, 1.5)) > 3.1) { notify('Подойди к доске объявлений во дворе.'); return; }
-  jobPanel?.classList.add('open'); promptLabel?.classList.remove('visible');
+  if (state.activeJob) {
+    const targetIndex = cleanupPoints.findIndex((point, index) => index >= state.jobProgress && player.position.distanceTo(point) <= 2.2);
+    if (targetIndex >= 0) {
+      state.jobProgress += 1;
+      saveState(state);
+      renderHud();
+      notify(`Собрано: ${state.jobProgress}/3`);
+      return;
+    }
+  }
+  if (player.position.distanceTo(new THREE.Vector3(3.2, 0, 1.5)) > 3.1) {
+    notify('Подойди к отмеченному месту или доске объявлений.');
+    return;
+  }
+  jobPanel?.classList.add('open');
+  promptLabel?.classList.remove('visible');
 }
 window.addEventListener('keydown', (event) => {
   const key = event.key.toLowerCase(); keys.add(key);
@@ -148,9 +162,10 @@ function animate() {
     player.rotation.y = Math.atan2(direction.x, direction.z);
   }
   const nearBoard = player.position.distanceTo(new THREE.Vector3(3.2, 0, 1.5)) <= 3.1;
+  const nearTask = state.activeJob && cleanupPoints.some((point, index) => index >= state.jobProgress && player.position.distanceTo(point) <= 2.2);
   if (promptLabel) {
-    promptLabel.textContent = nearBoard ? '[E] Доска объявлений' : '';
-    promptLabel.classList.toggle('visible', nearBoard && !jobPanel?.classList.contains('open'));
+    promptLabel.textContent = nearTask ? '[E] Выполнить поручение' : nearBoard ? '[E] Доска объявлений' : '';
+    promptLabel.classList.toggle('visible', (nearBoard || nearTask) && !jobPanel?.classList.contains('open'));
   }
   jobMarker.rotation.z += delta * 0.5;
   const offset = new THREE.Vector3(Math.sin(yaw) * 7, 3.2 + pitch * 2, Math.cos(yaw) * 7);
