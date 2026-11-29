@@ -100,7 +100,7 @@ function renderHud() {
 }
 function interact() {
   if (state.activeJob) {
-    const targetIndex = cleanupPoints.findIndex((point, index) => index >= state.jobProgress && player.position.distanceTo(point) <= 2.2);
+    const targetIndex = cleanupPoints.findIndex((point, index) => index === state.jobProgress && player.position.distanceTo(point) <= 2.2);
     if (targetIndex >= 0) {
       state.jobProgress += 1;
       saveState(state);
