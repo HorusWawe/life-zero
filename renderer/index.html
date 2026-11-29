@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10151d" />
+    <title>LIFE: ZERO</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="world" aria-label="Игровой мир"></div>
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">LZ</span><div><strong>LIFE: ZERO</strong><small>МОЯ ИСТОРИЯ</small></div></div>
+        <div class="status"><span>РОССИЯ · УФА</span><span id="clock">08:00</span></div>
+      </header>
+      <aside class="profile panel">
+        <div class="eyebrow">ПЕРСОНАЖ</div>
+        <h1>Новая жизнь</h1>
+        <div class="stat"><span>Деньги</span><b id="money">₽ 120</b></div>
+        <div class="stat"><span>Энергия</span><b>72%</b></div>
+        <div class="stat"><span>Сытость</span><b>48%</b></div>
+        <div class="divider"></div>
+        <div class="eyebrow">СЕГОДНЯ</div>
+        <p class="objective">Найти способ заработать первые деньги.</p>
+      </aside>
+      <section class="bottom panel">
+        <div><span class="eyebrow">ТЕКУЩАЯ ЦЕЛЬ</span><strong>Осмотрись вокруг</strong></div>
+        <div class="hint">WASD — движение <i>•</i> Мышь — обзор</div>
+      </section>
+      <div class="crosshair" aria-hidden="true"></div>
+      <div class="build-tag">PROTOTYPE 0.1.0</div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
