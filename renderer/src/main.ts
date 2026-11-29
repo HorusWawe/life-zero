@@ -42,6 +42,18 @@ for (let i = 0; i < 18; i++) {
 box(3.2, 1.15, 1.5, 1.25, 2.3, 0.18, '#76583e');
 box(3.2, 1.25, 1.39, 1.02, 1.15, 0.04, '#e8dfc8');
 box(3.2, 1.93, 1.35, 1.08, 0.12, 0.05, '#3c594c');
+const cleanupPoints = [
+  new THREE.Vector3(-4, 0, 3),
+  new THREE.Vector3(7, 0, -2),
+  new THREE.Vector3(-7, 0, -4)
+];
+const cleanupMarkers = cleanupPoints.map((point) => {
+  const marker = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.06, 8, 24), new THREE.MeshBasicMaterial({ color: '#78d6a0' }));
+  marker.rotation.x = Math.PI / 2;
+  marker.position.set(point.x, 0.12, point.z);
+  scene.add(marker);
+  return marker;
+});
 const jobMarker = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.055, 8, 32), new THREE.MeshBasicMaterial({ color: '#f3c96b' }));
 jobMarker.rotation.x = Math.PI / 2; jobMarker.position.set(3.2, 0.08, 1.5); scene.add(jobMarker);
 const player = new THREE.Group();
@@ -64,6 +76,7 @@ const noticeLabel = document.querySelector<HTMLElement>('#notice');
 const objectiveLabel = document.querySelector<HTMLElement>('#objective');
 const acceptButton = document.querySelector<HTMLButtonElement>('#accept-job');
 const finishButton = document.querySelector<HTMLButtonElement>('#finish-job');
+const progressLabel = document.querySelector<HTMLElement>('#job-progress');
 function notify(message: string) {
   if (!noticeLabel) return;
   noticeLabel.textContent = message; noticeLabel.classList.add('visible');
@@ -81,7 +94,9 @@ function renderHud() {
   if (hungerMeter) hungerMeter.style.width = `${state.hunger}%`;
   if (objectiveLabel) objectiveLabel.textContent = state.activeJob ? 'Выполнить небольшое поручение и получить оплату.' : 'Найти способ заработать первые деньги.';
   if (acceptButton) acceptButton.hidden = state.activeJob;
-  if (finishButton) finishButton.hidden = !state.activeJob;
+  if (finishButton) finishButton.hidden = !state.activeJob || state.jobProgress < 3;
+  if (progressLabel) progressLabel.textContent = state.activeJob ? `Собрано: ${state.jobProgress}/3` : 'Задание ещё не принято';
+  cleanupMarkers.forEach((marker, index) => { marker.visible = state.activeJob && index >= state.jobProgress; });
 }
 function interact() {
   if (player.position.distanceTo(new THREE.Vector3(3.2, 0, 1.5)) > 3.1) { notify('Подойди к доске объявлений во дворе.'); return; }
@@ -105,12 +120,12 @@ renderer.domElement.addEventListener('pointermove', (event) => {
   lastX = event.clientX; lastY = event.clientY;
 });
 acceptButton?.addEventListener('click', () => {
-  state.activeJob = true; saveState(state); renderHud(); notify('Поручение принято. Возвращайся сюда после выполнения.');
+  state.activeJob = true; state.jobProgress = 0; saveState(state); renderHud(); notify('Поручение принято. Найди три отмеченных места во дворе.');
 });
 finishButton?.addEventListener('click', () => {
   if (!state.activeJob) return;
   if (state.energy < 5) { notify('Слишком мало энергии. Немного передохни.'); return; }
-  state.activeJob = false; state.completedJobs += 1; state.money += 450; state.energy = Math.max(0, state.energy - 8);
+  state.activeJob = false; state.jobProgress = 0; state.completedJobs += 1; state.money += 450; state.energy = Math.max(0, state.energy - 8);
   saveState(state); renderHud(); notify('Поручение выполнено: +450 ₽'); jobPanel?.classList.remove('open');
 });
 document.querySelector('#close-job')?.addEventListener('click', () => jobPanel?.classList.remove('open'));
