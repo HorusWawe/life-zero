@@ -1,35 +1,11 @@
 <!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10151d" />
-    <title>LIFE: ZERO</title>
-  </head>
-  <body>
-    <div id="app">
-      <div id="world" aria-label="Игровой мир"></div>
-      <header class="topbar">
-        <div class="brand"><span class="brand-mark">LZ</span><div><strong>LIFE: ZERO</strong><small>МОЯ ИСТОРИЯ</small></div></div>
-        <div class="status"><span>РОССИЯ · УФА</span><span id="clock">08:00</span></div>
-      </header>
-      <aside class="profile panel">
-        <div class="eyebrow">ПЕРСОНАЖ</div>
-        <h1>Новая жизнь</h1>
-        <div class="stat"><span>Деньги</span><b id="money">₽ 120</b></div>
-        <div class="stat"><span>Энергия</span><b>72%</b></div>
-        <div class="stat"><span>Сытость</span><b>48%</b></div>
-        <div class="divider"></div>
-        <div class="eyebrow">СЕГОДНЯ</div>
-        <p class="objective">Найти способ заработать первые деньги.</p>
-      </aside>
-      <section class="bottom panel">
-        <div><span class="eyebrow">ТЕКУЩАЯ ЦЕЛЬ</span><strong>Осмотрись вокруг</strong></div>
-        <div class="hint">WASD — движение <i>•</i> Мышь — обзор</div>
-      </section>
-      <div class="crosshair" aria-hidden="true"></div>
-      <div class="build-tag">PROTOTYPE 0.1.0</div>
-    </div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
-</html>
+<html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="theme-color" content="#10151d" /><title>LIFE: ZERO</title></head>
+<body><div id="app">
+<div id="world" aria-label="Игровой мир"></div>
+<header class="topbar"><div class="brand"><span class="brand-mark">LZ</span><div><strong>LIFE: ZERO</strong><small>МОЯ ИСТОРИЯ</small></div></div><div class="status"><span>РОССИЯ · УФА</span><span id="day">ДЕНЬ 1</span><span id="clock">08:00</span></div></header>
+<aside class="profile panel"><div class="eyebrow">ПЕРСОНАЖ</div><h1>Новая жизнь</h1><div class="stat"><span>Деньги</span><b id="money">₽ 120</b></div><div class="stat"><span>Энергия</span><b id="energy">72%</b></div><div class="meter"><span id="energy-meter"></span></div><div class="stat"><span>Сытость</span><b id="hunger">48%</b></div><div class="meter hunger"><span id="hunger-meter"></span></div><div class="divider"></div><div class="eyebrow">СЕГОДНЯ</div><p id="objective" class="objective">Найти способ заработать первые деньги.</p></aside>
+<section class="bottom panel"><div><span class="eyebrow">ТЕКУЩАЯ ЦЕЛЬ</span><strong>Осмотрись вокруг</strong></div><div class="hint">WASD — движение <i>•</i> Мышь — обзор <i>•</i> E — взаимодействие</div></section>
+<div id="interaction-prompt" class="interaction-prompt"></div>
+<section id="job-panel" class="job-panel panel" aria-label="Объявление о работе"><div class="eyebrow">ОБЪЯВЛЕНИЕ · ПОДРАБОТКА</div><h2>Помощь соседям</h2><p>Нужно помочь местному жителю с небольшим поручением во дворе. Работа несложная, оплата после выполнения.</p><div class="job-reward"><span>Оплата</span><strong>+450 ₽</strong></div><div class="job-actions"><button id="accept-job">Принять поручение</button><button id="finish-job" hidden>Завершить и получить оплату</button><button id="close-job" class="secondary">Закрыть</button></div></section>
+<div id="notice" class="notice" role="status"></div><div class="crosshair" aria-hidden="true"></div><div class="build-tag">PLAYABLE PROTOTYPE 0.2.0</div>
+</div><script type="module" src="/src/main.ts"></script></body></html>
