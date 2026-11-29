@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root { font-family: Manrope, "Segoe UI", sans-serif; color: #f4f6f8; background: #10151d; font-synthesis: none; }
+* { box-sizing: border-box; }
+html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+#world { position: absolute; inset: 0; }
+#world canvas { display: block; width: 100%; height: 100%; }
+.topbar { position: absolute; inset: 0 0 auto; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; background: linear-gradient(180deg, rgba(10,15,22,.75), transparent); pointer-events: none; }
+.brand { display: flex; align-items: center; gap: 12px; letter-spacing: .08em; }
+.brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #ffffff55; border-radius: 12px; background: #172333aa; font-weight: 800; }
+.brand strong, .brand small { display: block; }
+.brand strong { font-size: 13px; }
+.brand small, .eyebrow { color: #a8b5c4; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.status { display: flex; gap: 24px; font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+.panel { position: absolute; background: rgba(15,22,31,.82); border: 1px solid rgba(255,255,255,.12); border-radius: 15px; backdrop-filter: blur(16px); box-shadow: 0 14px 40px #0002; }
+.profile { top: 105px; left: 28px; width: 250px; padding: 20px; }
+h1 { margin: 8px 0 20px; font-size: 19px; }
+.stat { display: flex; justify-content: space-between; margin: 13px 0; color: #b7c1cc; font-size: 12px; }
+.stat b { color: #fff; }
+.divider { height: 1px; margin: 18px 0; background: #ffffff20; }
+.objective { color: #e4e9ef; font-size: 12px; line-height: 1.6; }
+.bottom { left: 50%; bottom: 24px; transform: translateX(-50%); width: min(660px, calc(100% - 40px)); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px 20px; }
+.bottom strong { display: block; margin-top: 5px; font-size: 13px; }
+.hint { color: #aab5c2; font-size: 11px; white-space: nowrap; }
+.hint i { padding: 0 6px; color: #6bca9a; font-style: normal; }
+.crosshair { position: absolute; top: 50%; left: 50%; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #0004; pointer-events: none; }
+.build-tag { position: absolute; right: 18px; bottom: 12px; color: #ffffff88; font-size: 9px; letter-spacing: .12em; }
+@media (max-width: 700px) { .profile { top: 85px; left: 12px; width: 210px; padding: 14px; } .bottom { align-items: flex-start; flex-direction: column; } .hint { white-space: normal; } .topbar { padding: 0 16px; } }
