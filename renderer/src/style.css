@@ -21,3 +21,5 @@
 .job-actions { display: flex; flex-wrap: wrap; gap: 9px; } button { border: 0; border-radius: 8px; padding: 11px 14px; background: #77c99b; color: #122019; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; } button:hover { filter: brightness(1.08); } button.secondary { border: 1px solid #ffffff25; background: transparent; color: #d7dfe7; }
 .notice { position: absolute; top: 88px; left: 50%; z-index: 8; transform: translate(-50%, -8px); padding: 11px 16px; border: 1px solid #ffffff25; border-radius: 9px; background: #101923ee; color: #fff; font-size: 12px; opacity: 0; transition: .2s; pointer-events: none; } .notice.visible { transform: translate(-50%, 0); opacity: 1; }
 @media (max-width: 700px) { .profile { top: 85px; left: 12px; width: 210px; padding: 14px; } .bottom { align-items: flex-start; flex-direction: column; } .hint { white-space: normal; } .topbar { padding: 0 16px; } .status { gap: 10px; font-size: 9px; } }
+
+.job-progress { margin: 14px 0 0; color: #8de0ad; font-size: 12px; font-weight: 700; }
